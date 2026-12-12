@@ -1,75 +1,75 @@
-# Автономный метеорологический БПЛА (масштабная модель Diamond DA40)
-
 <div align="center">
 
 # ✈️ Autonomous Meteorological UAV
-### *Масштабная беспилотная платформа на базе Diamond DA40*
+### *Scaled Unmanned Aerial Platform Based on the Diamond DA40*
 
 [🇬🇧 English](README.md) • [🇷🇺 Русский](README_RU.md)
 
 </div>
 
+---
 
-## Обзор проекта
-В этом репозитории задокументирован полный цикл разработки, аэродинамического расчёта, интеграции авионики и постройки автономного метеорологического БПЛА самолётного типа на базе **Diamond DA40**.
+## Project Overview
+This repository documents the end-to-end design, aerodynamic analysis, avionics integration, and construction of an autonomous fixed-wing meteorological UAV modeled after the **Diamond DA40**.
 
-Главная инженерная задача проекта — создать надёжную беспилотную платформу для сбора метеоданных **без использования 3D-принтера**, применяя только доступные материалы (экструдированный пенополистирол XPS и 3-миллиметровую берёзовую фанеру) и самостоятельную пайку бортовой электроники.
+The primary engineering objective of this project is to build a reliable unmanned platform for atmospheric data collection **without using a 3D printer**—relying exclusively on accessible materials (extruded polystyrene XPS foam and 3 mm birch plywood) and hand-soldered onboard electronics.
 
 ---
 
-## Основные характеристики и аэродинамика
+## Key Specifications & Aerodynamics
 
-| Параметр | Значение | Примечание |
-| :--- | :--- | :--- |
-| **Размах крыла ($b$)** | `1400 мм` | Пенопластовое ядро (XPS), струнная резка |
-| **Длина фюзеляжа** | `~950 мм` | Силовой каркас из берёзовой фанеры + обшивка XPS |
-| **Взлётная масса (MTOW)** | `1.0 – 1.1 кг` | Включая аккумулятор и метеооборудование |
-| **Площадь крыла ($S$)** | `0.206 м²` | Трапециевидная форма в плане |
-| **Средняя аэродинамическая хорда (САХ)** | `0.147 м` | — |
-| **Удельная нагрузка на крыло** | `~53.4 г/дм²` | Оптимизирована для устойчивого полёта на малых скоростях |
-| **Число Рейнольдса ($Re$)** | `140 000 – 150 000` | На крейсерском режиме |
-| **Скорость сваливания ($V_{stall}$)** | `~8.6 м/с` | ~31 км/ч |
-| **Крейсерская скорость ($V_{cruise}$)** | `14 – 15 м/с` | ~50–54 км/ч |
-
----
-
-## Архитектура системы
-
-### 1. Планер и технология изготовления
-* **Материалы:** Экструдированный пенополистирол (XPS) для несущих поверхностей и формообразования фюзеляжа; берёзовая фанера 3 мм для силовых шпангоутов, моторамы и усиления лонжерона крыла.
-* **Производство:** Собранный вручную станок горячей струнной резки для точного профилирования консолей крыла; ручная деревообработка без аддитивных технологий.
-
-### 2. Авионика и силовая установка
-* **Полётный контроллер:** STM32F405RGT6 на прошивке **ArduPilot (ArduPlane)**.
-* **Управление и телеметрия:** Архитектура без классического пульта РУ. Полностью автономный полёт по миссии и управление с ноутбука или смартфона через радиомодули **HC-12 (433 МГц)** в программе **Mission Planner**.
-* **Силовая установка:** Бесколлекторный двигатель A2212, регулятор оборотов 30A ESC, аккумулятор 3S LiPo.
-* **Полезная нагрузка:** Комплекс метеодатчиков (температура, влажность, барометрическое давление) и трубка Пито для измерения воздушной скорости.
-
-### 3. Моделирование и проектирование
-* **Аэродинамика:** Продувка геометрии крыла и анализ поляр в **XFLR5** (`/aerodynamics/xflr5`).
-* **Электроника:** Разработка принципиальных схем питания и подключения датчиков в **EasyEDA** (`/electronics/easyeda`).
+| Parameter | Value | Notes |
+| :--- | :---: | :--- |
+| **Wingspan ($b$)** | `1400 mm` | Hot-wire cut XPS foam core |
+| **Fuselage Length** | `~950 mm` | Birch plywood internal frame + XPS shell |
+| **Max Takeoff Weight (MTOW)** | `1.0 – 1.1 kg` | Including battery and meteorological payload |
+| **Wing Area ($S$)** | `0.206 m²` | Tapered wing planform |
+| **Mean Aerodynamic Chord (MAC)** | `0.147 m` | — |
+| **Wing Loading** | `~53.4 g/dm²` | Optimized for stable low-speed flight |
+| **Reynolds Number ($Re$)** | `140,000 – 150,000` | At cruise speed |
+| **Stall Speed ($V_{stall}$)** | `~8.6 m/s` | ~31 km/h |
+| **Cruise Speed ($V_{cruise}$)** | `14 – 15 m/s` | ~50–54 km/h |
 
 ---
 
-## Структура репозитория
-* `/aerodynamics` — файлы проектов XFLR5, координаты профилей и аэродинамические расчёты.
-* `/cad-blueprints` — масштабные чертежи в трёх проекциях и шаблоны 1:1 для раскроя.
-* `/electronics` — схемы из EasyEDA, схемы соединений и настройка телеметрии HC-12.
-* `/firmware-config` — резервные копии параметров ArduPlane и логи настройки ПИД-регуляторов.
-* `/docs` — пошаговый журнал сборки, ведомость материалов (BOM) и отчёты об испытаниях.
-* `/notes` — личные замечания.
+## System Architecture
+
+### 1. Airframe & Manufacturing
+* **Materials:** Extruded polystyrene (XPS) for lifting surfaces and fuselage shaping; 3 mm birch plywood for structural bulkheads, motor mount, and wing spar reinforcement.
+* **Fabrication:** Custom-built hot-wire foam cutter for precision wing profiling; manual woodworking without additive manufacturing.
+
+### 2. Avionics & Propulsion
+* **Flight Controller:** STM32F405RGT6 running **ArduPilot (ArduPlane)**.
+* **Control & Telemetry:** RC-transmitter-free architecture. Fully autonomous mission execution and real-time control from a laptop or smartphone via **HC-12 (433 MHz)** wireless transceivers in **Mission Planner**.
+* **Propulsion:** Brushless motor A2212, 30A ESC, 3S LiPo battery.
+* **Payload:** Meteorological sensor suite (temperature, humidity, barometric pressure) and a Pitot tube for airspeed measurement.
+
+### 3. Simulation & Design
+* **Aerodynamics:** Wing polar analysis and aerodynamic modeling in **XFLR5** (`/aerodynamics/xflr5`).
+* **Electronics:** Power distribution and sensor wiring schematics designed in **EasyEDA** (`/electronics/easyeda`).
 
 ---
 
-## Прогресс сборки
-- [ ] Концепция и масштабирование по чертежам Diamond DA40
-- [ ] Предварительный аэродинамический расчёт ($S$, САХ, $Re$, $V_{stall}$)
-- [ ] Верификация поляр крыла и анализ устойчивости в XFLR5
-- [ ] Разработка схемы авионики в EasyEDA и пайка борта
-- [ ] Струнная резка крыла и сборка фюзеляжа
-- [ ] Наземные испытания, симуляция SITL и первый автономный полёт
+## Repository Structure
+* `/aerodynamics` — XFLR5 project files, airfoil coordinates, and aerodynamic calculations.
+* `/cad-blueprints` — Scaled 3-view drawings and 1:1 cutting templates.
+* `/electronics` — EasyEDA schematics, wiring diagrams, and HC-12 telemetry setup.
+* `/firmware-config` — ArduPlane parameter backups and PID tuning logs.
+* `/docs` — Step-by-step build log, Bill of Materials (BOM), and flight test reports.
+* `/notes` — Personal notes and observations.
 
 ---
 
-## Автор
-Немного странный человек.
+## Build Progress
+- [ ] Concept & scale sizing based on Diamond DA40 3-view blueprints
+- [ ] Preliminary aerodynamic calculations ($S$, MAC, $Re$, $V_{stall}$)
+- [ ] Wing polar verification & stability analysis in XFLR5
+- [ ] Avionics schematic design in EasyEDA & board soldering
+- [ ] Hot-wire wing cutting & fuselage assembly
+- [ ] Ground tests, SITL simulation & maiden autonomous flight
+
+---
+
+## Author
+A slightly weird person.
+
