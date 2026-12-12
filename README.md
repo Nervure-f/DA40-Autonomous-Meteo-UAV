@@ -1,7 +1,6 @@
 # Автономный метеорологический БПЛА (масштабная модель Diamond DA40)
 
 [English](README.md) | [Русский](README_RU.md)
-
 ![Project Status](https://shields.io)
 ![Platform](https://shields.io)
 ![Airframe](https://shields.io)
@@ -53,7 +52,7 @@
 * `/electronics` — схемы из EasyEDA, схемы соединений и настройка телеметрии HC-12.
 * `/firmware-config` — резервные копии параметров ArduPlane и логи настройки ПИД-регуляторов.
 * `/docs` — пошаговый журнал сборки, ведомость материалов (BOM) и отчёты об испытаниях.
-   `/notes` — личные замечания.
+* `/notes` — личные замечания.
 
 ---
 
